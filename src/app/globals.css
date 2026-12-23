@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   Design tokens — "Gilded Heritage & Soft Romance"
+   Every colour / font / easing used in components lives here.
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  /* Surfaces */
+  --color-ivory: #faf6f0; /* Silk Ivory — page canvas */
+  --color-parchment: #f2eae0; /* Warm Parchment — cards, alt sections */
+  --color-espresso: #1f1715; /* Candlelit Espresso — contrast bands */
+
+  /* Text */
+  --color-teak: #2b1e1a; /* Deep Teakwood — primary text */
+  --color-taupe: #6e5e57; /* Antique Taupe — muted text */
+
+  /* Accents */
+  --color-crimson: #7a2029; /* Royal Crimson — primary accent */
+  --color-crimson-deep: #5e1820; /* pressed / hover state */
+  --color-gold: #c5a059; /* Burnished Antique Gold — hairlines, icons, text on dark */
+  --color-gold-ink: #8a6a2f; /* AA-safe gold for small text on light surfaces */
+  --color-rose: #c88f98; /* Dusty Rose Silk — decorative only */
+  --color-rose-wash: #f5e9eb; /* Dusty Rose tint wash */
+  --color-stone: #e4d8c8; /* Gilded Stone — hairline borders */
+
+  /* Typography — Latin faces first; Myanmar glyphs fall through per-glyph */
+  --font-display: var(--font-cormorant), var(--font-noto-serif-myanmar), "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), var(--font-noto-sans-myanmar), ui-sans-serif, system-ui, sans-serif;
+  --font-myanmar-serif: var(--font-noto-serif-myanmar), var(--font-cormorant), serif;
+  --font-myanmar-sans: var(--font-noto-sans-myanmar), var(--font-jakarta), sans-serif;
+
+  --tracking-eyebrow: 0.22em;
+
+  /* Motion — slow silk-and-candlelight cadence */
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 380ms;
+
+  --animate-hairline: hairline 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes hairline {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Base
+   ────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-teak);
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  /* Myanmar script: stacked diacritics need extra room so they never clip. */
+  :lang(my) {
+    line-height: 1.9;
+  }
+  :lang(my) h1,
+  :lang(my) h2,
+  :lang(my) h3 {
+    font-family: var(--font-myanmar-serif);
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+  :lang(my) body {
+    font-family: var(--font-myanmar-sans);
+  }
+
+  ::selection {
+    background-color: var(--color-rose-wash);
+    color: var(--color-crimson);
+  }
+
+  /* Clear, on-brand focus rings (crimson on light, gold on dark). */
+  :focus-visible {
+    outline: 2px solid var(--color-crimson);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .surface-dark :focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Utilities
+   ────────────────────────────────────────────────────────────── */
+
+/* Editorial eyebrow label */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem; /* 11px */
+  line-height: 1.6;
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+
+  @media (min-width: 640px) {
+    font-size: 0.75rem; /* 12px */
+  }
+
+  &:lang(my) {
+    letter-spacing: 0.04em;
+    font-size: 0.8125rem;
+    line-height: 1.9;
+  }
+}
+
+/* Double hairline gold frame (used around featured portraits / cards) */
+@utility frame-double {
+  position: relative;
+  box-shadow:
+    0 0 0 1px var(--color-gold),
+    0 0 0 6px var(--color-ivory),
+    0 0 0 7px color-mix(in oklab, var(--color-gold) 55%, transparent);
+}
+
+/* Fluid section rhythm */
+@utility section-pad {
+  padding-block: clamp(4.5rem, 12vw, 8.5rem);
+  padding-inline: 1.25rem;
+
+  @media (min-width: 640px) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Gentle downward silk glide on the hero scroll hairline — opt-in for motion preference */
+@keyframes scroll-glide {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+.scroll-cue {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: scroll-glide 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
+
+/* Native Popover mobile menu — discrete top-layer entry/exit transition */
+.nav-popover {
+  @media (prefers-reduced-motion: no-preference) {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.32s,
+      overlay 0.32s;
+    transition-behavior: allow-discrete;
+  }
+}
+
+.nav-popover:popover-open {
+  opacity: 1;
+  transform: translateY(0);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* Native <dialog> shell for the photo lightbox (animated backdrop lives inside) */
+.lightbox-dialog {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100dvh;
+  background: transparent;
+  overflow: hidden;
+}
+
+.lightbox-dialog::backdrop {
+  background: transparent;
+}
