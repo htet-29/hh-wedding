@@ -35,9 +35,7 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
         with:
-          # PAGES_TOKEN must have Pages write access; GITHUB_TOKEN cannot enable Pages.
-          token: ${{ secrets.PAGES_TOKEN }}
-          enablement: true
+          token: ${{ github.token }}
 
       - name: Install dependencies
         run: npm ci
