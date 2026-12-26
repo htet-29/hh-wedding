@@ -20,9 +20,9 @@ export function Footer({ locale }: FooterProps) {
         <p className="eyebrow text-gold">{ui.footerThanks[locale]}</p>
 
         <p className="mt-5 font-display text-3xl font-medium text-ivory sm:text-5xl">
-          {couple.bride[locale]}
-          <span className="mx-2.5 text-gold italic">&amp;</span>
           {couple.groom[locale]}
+          <span className="mx-2.5 text-gold italic">&amp;</span>
+          {couple.bride[locale]}
         </p>
 
         <p
@@ -31,7 +31,7 @@ export function Footer({ locale }: FooterProps) {
             altLocale === "en" ? "italic" : "not-italic"
           }`}
         >
-          {couple.bride[altLocale]} · {couple.groom[altLocale]}
+           {couple.groom[altLocale]} · {couple.bride[altLocale]}
         </p>
 
         <OrnamentDivider className="mt-7" lineClassName="w-12 sm:w-20" />

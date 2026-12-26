@@ -101,7 +101,7 @@ export function Hero({ locale }: HeroProps) {
               : "text-[2.25rem] leading-[1.08] sm:text-5xl lg:text-[4rem]"
           }`}
         >
-          <span className="block sm:inline">{couple.bride[locale]}</span>
+          <span className="block sm:inline">{couple.groom[locale]}</span>
           <span
             className="my-0.5 block font-display text-2xl font-normal text-gold italic sm:mx-3.5 sm:my-0 sm:inline sm:text-4xl lg:text-5xl"
             aria-hidden="true"
@@ -109,7 +109,7 @@ export function Hero({ locale }: HeroProps) {
             &amp;
           </span>
           <span className="sr-only">{locale === "en" ? " and " : " နှင့် "}</span>
-          <span className="block sm:inline">{couple.groom[locale]}</span>
+          <span className="block sm:inline">{couple.bride[locale]}</span>
         </motion.h1>
 
         <motion.p
@@ -119,7 +119,7 @@ export function Hero({ locale }: HeroProps) {
             altLocale === "en" ? "italic" : "not-italic"
           }`}
         >
-          {couple.bride[altLocale]} · {couple.groom[altLocale]}
+           {couple.groom[altLocale]} · {couple.bride[altLocale]}
         </motion.p>
 
         <motion.span

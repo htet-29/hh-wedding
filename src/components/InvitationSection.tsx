@@ -27,7 +27,7 @@ export function InvitationSection({ locale }: InvitationSectionProps) {
             className={`mx-auto mt-8 max-w-xl font-display text-teak/90 ${
               locale === "en"
                 ? "text-xl leading-relaxed italic sm:text-2xl"
-                : "text-base leading-[2] sm:text-lg"
+                : "text-base leading-loose sm:text-lg"
             }`}
           >
             {invitation[locale]}
@@ -45,7 +45,7 @@ export function InvitationSection({ locale }: InvitationSectionProps) {
 
             return (
               <RevealItem key={entry.role} className="mx-auto flex w-full max-w-sm flex-col items-center text-center">
-                <div className="frame-double w-full max-w-[18.5rem] bg-parchment sm:max-w-[20.5rem]">
+                <div className="frame-double w-full max-w-74 bg-parchment sm:max-w-82">
                   <Picture
                     id={entry.photo.id}
                     alt={entry.photo.alt[locale]}
@@ -96,7 +96,7 @@ export function InvitationSection({ locale }: InvitationSectionProps) {
               className={`relative font-display text-teak ${
                 locale === "en"
                   ? "text-xl leading-relaxed italic sm:text-2xl"
-                  : "text-base leading-[2] sm:text-lg"
+                  : "text-base leading-loose sm:text-lg"
               }`}
             >
               “{blessing[locale]}”

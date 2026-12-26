@@ -264,19 +264,9 @@ const p = {
 /* ── Site data ────────────────────────────────────────────────────────────── */
 
 export const wedding = {
-  couple: { bride, groom },
+  couple: {  groom, bride },
 
   portraits: [
-    {
-      role: "bride",
-      roleLabel: { en: "The Bride", my: "သတို့သမီး" },
-      photo: p.bridePortrait,
-      parents: {
-        label: { en: "Daughter of", my: "တို့၏ သမီး" },
-        father: { en: "U Myo Myint Khaing", my: "ဦးမျိုးမြင့်ခိုင်" },
-        mother: { en: "Daw Kyi Kyi Hlaing", my: "ဒေါ်ကြည်ကြည်လှိုင်" },
-      },
-    },
     {
       role: "groom",
       roleLabel: { en: "The Groom", my: "သတို့သား" },
@@ -285,6 +275,16 @@ export const wedding = {
         label: { en: "Son of", my: "တို့၏ သား" },
         father: { en: "U Han Win Aung", my: "ဦးဟန်ဝင်းအောင်" },
         mother: { en: "Daw Thida Tint", my: "ဒေါ်သီတာတင့်" },
+      },
+    },
+    {
+      role: "bride",
+      roleLabel: { en: "The Bride", my: "သတို့သမီး" },
+      photo: p.bridePortrait,
+      parents: {
+        label: { en: "Daughter of", my: "တို့၏ သမီး" },
+        father: { en: "U Myo Myint Khaing", my: "ဦးမျိုးမြင့်ခိုင်" },
+        mother: { en: "Daw Kyi Kyi Hlaing", my: "ဒေါ်ကြည်ကြည်လှိုင်" },
       },
     },
   ],
@@ -296,7 +296,7 @@ export const wedding = {
 
   blessing: {
     en: "With the blessings of our parents, two hearts begin one journey — and it would mean the world to share it with you.",
-    my: "မိဘနှစ်ပါး၏ ကောင်းချီးမင်္ဂလာဖြင့် နှလုံးသားနှစ်ခု ဘဝခရီးတစ်ခုတည်းကို စတင်ပါတော့မည်။ ထိုမင်္ဂလာအစကို သင်နှင့်အတူ ဆင်နွှဲလိုပါသည်။",
+    my: "ချစ်ခြင်းမေတ္တာဖြင့် စတင်၊ နားလည်မှုဖြင့် ဆက်လက်၊ လေးစားမှုဖြင့် ထာဝရတည်တံ့ပါစေ။",
   },
 
   countdownTarget: CEREMONY_START,
@@ -338,7 +338,8 @@ export const wedding = {
       id: "heritage",
       title: { en: "Candlelit Heritage", my: "ရှမ်းရိုးရာ ဝတ်စုံ" },
       photos: [
-        p.heritageSideBySide,
+        p.heritageFlowers,
+        // p.heritageSideBySide,
         p.heritageClose,
         p.heritageHairOrnament,
         p.heritageStandingSeated,
@@ -346,7 +347,6 @@ export const wedding = {
         p.heritageFacing,
         p.heritageTallWindow,
         p.heritageArchedWindow,
-        p.heritageFlowers,
       ],
     },
     {
@@ -354,11 +354,11 @@ export const wedding = {
       title: { en: "Ivory Romance", my: "အနောက်တိုင်း ဝတ်စုံ" },
       photos: [
         p.bridalCloseUp,
-        p.bridalHoldingHands,
-        p.bridalRing,
-        p.bridalHeart,
+        // p.bridalHoldingHands,
+        // p.bridalRing,
+        // p.bridalHeart,
         p.bridalEmbrace,
-        p.bridalFromBehind,
+        // p.bridalFromBehind,
         p.bridalSunlit,
         p.bridePortrait,
         p.groomPortrait,
@@ -372,7 +372,7 @@ export const wedding = {
       id: "gilded",
       title: { en: "Gilded Traditions", my: "ရိုးရာ ယဉ်ကျေးမှု ဝတ်စုံ" },
       photos: [
-        p.giltSeatedStanding,
+        p.giltRespect,
         p.giltGaze,
         p.giltLantern,
         p.giltOfferingHand,
@@ -381,7 +381,7 @@ export const wedding = {
         p.giltParasolCouple,
         p.giltParasolBride,
         p.giltGroom,
-        p.giltRespect,
+        p.giltSeatedStanding,
       ],
     },
   ],
