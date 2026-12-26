@@ -102,12 +102,14 @@ export function Hero({ locale }: HeroProps) {
           }`}
         >
           <span className="block sm:inline">{couple.groom[locale]}</span>
+          <br className="hidden md:block"/>
           <span
             className="my-0.5 block font-display text-2xl font-normal text-gold italic sm:mx-3.5 sm:my-0 sm:inline sm:text-4xl lg:text-5xl"
             aria-hidden="true"
           >
             &amp;
           </span>
+          <br className="hidden md:block"/>
           <span className="sr-only">{locale === "en" ? " and " : " နှင့် "}</span>
           <span className="block sm:inline">{couple.bride[locale]}</span>
         </motion.h1>

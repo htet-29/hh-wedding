@@ -21,7 +21,9 @@ export function Footer({ locale }: FooterProps) {
 
         <p className="mt-5 font-display text-3xl font-medium text-ivory sm:text-5xl">
           {couple.groom[locale]}
+          <br />
           <span className="mx-2.5 text-gold italic">&amp;</span>
+          <br />
           {couple.bride[locale]}
         </p>
 
